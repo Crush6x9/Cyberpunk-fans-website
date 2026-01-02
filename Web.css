@@ -1,0 +1,533 @@
+html,body {
+    margin: 0;
+    padding: 0%;
+    overflow-x: hidden;
+    overflow-y: auto;
+    height: auto;
+}
+
+div {
+    margin: 0%;
+    padding: 0%;
+    overflow: hidden;
+}
+
+#transition {
+    width: 100%;
+    height: 220px;
+    background-image: radial-gradient(circle, black 2px, transparent 1px);
+    background-size: 100px 100px;
+}
+
+#top{
+    height: 70px;
+    width: 100%;
+    border: 2px black solid;
+    position: fixed;
+    font-weight: bold;
+    background-color: black;
+    color: aliceblue;
+    opacity: 0.8;
+    z-index: 100;
+}
+
+#logo {
+    float: left;
+    height: 60px;
+    width: auto;
+    margin-top: 5px;
+    margin-left: 3%;
+}
+
+#nav-bar {
+    list-style-type: none;
+    display: flex;
+    padding: 0;
+    margin: 0;
+}
+
+#nav-bar li {
+    margin-top: 20px;
+    margin-left: 7%;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: white;
+    font-size: 20px;
+    font-weight: normal;
+    padding: 70px 10px;
+    transition: background-color 0.3s;
+}
+
+.nav-link:hover {
+    background-color: #04f4fc;
+}
+
+.nav-link:active {
+    background-color: none;
+}
+
+#top-img {
+    width: 100%;
+    height: 485px;
+    background: linear-gradient(to top,black 9%, #fcfc04 16%);
+}
+
+#top-text {
+    float: left;
+    color: black;
+    margin-top: 55px;
+    margin-left: 5%;
+    font-size: 65px;
+    font-weight: bold;
+}
+
+#buy {
+    background-color: transparent;
+    position: relative;
+    margin-left: 5%;
+    cursor: pointer;
+    padding: 10px 40px;
+    font-weight: bold;
+    font-size: 16px;
+    border: 3px black solid;
+    box-sizing: border-box;
+}
+
+#buy::before{
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    right: 0;
+    width: 20px;
+    height: 20px;
+    background-color: #fcfc04;
+    border-left: 3px black solid;
+    border-bottom: 3px black solid;
+    z-index: 1;
+    transform: skewX(-45deg);
+    transform-origin: bottom right;
+}
+
+#buy:hover {
+    background-color: #04f4fc;
+    color: aliceblue;
+}
+
+#top-down{
+    width: 100%;
+    height: 386px;
+    background-color: black;
+    overflow: visible;
+    background-image: radial-gradient(circle, #fcfc04 1px, transparent 1px);
+    background-size: 100px 100px;
+    text-align: center;
+}
+
+#down-text {
+    position: relative;
+    height: 300px;
+    width: 50%;
+    margin-left: 25%;
+    --border-width: 3px;
+    --corner-size: 150px; 
+}
+
+#down-text::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        linear-gradient(to right, yellow 50%, black 50%) top left / var(--corner-size) var(--border-width) no-repeat,
+        linear-gradient(to bottom, yellow 50%, black 50%) top left / var(--border-width) var(--corner-size) no-repeat,
+        linear-gradient(to left, yellow 50%, black 50%) top right / var(--corner-size) var(--border-width) no-repeat,
+        linear-gradient(to top, yellow 50%, black 50%) bottom left / var(--border-width) var(--corner-size) no-repeat;
+    pointer-events: none;
+}
+
+#down-text-p1{
+    font-weight: bold;
+    color: #fcfc04;
+    font-size: 50px;
+    margin-top: 20px;
+}
+
+#down-text-p2{
+    color: aliceblue;
+    font-size: 25px;
+}
+
+#game {
+    height: 300px;
+    width: 800px;
+    border: 2px black solid;
+    margin-left: 40px;
+    margin-top: 45px;
+    position: relative;
+    float: left;
+}
+#game::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 400%;
+    height: 100%;
+    background-image: url('nightcity.jpg');
+    background-size: 25% 100%;
+    background-repeat: repeat-x;
+    animation: moveBackground 15s linear infinite;
+}
+@keyframes moveBackground {
+    0% {
+        left: 0;
+    }
+    100% {
+        left: -100%;
+    }
+}
+
+#player {
+    height: 45px;
+    width: 45px;
+    position: absolute;
+    bottom: 0;
+    left: 10px;
+    background-image: url('Rebecca1.png');
+    background-size: cover;
+}
+.jumpclass1 {
+    animation: jump 0.4s forwards;
+}
+@keyframes jump {
+    0% {
+        bottom: 0px;
+    }
+
+    50% {
+        bottom: 135px;
+    }
+
+    100% {
+        bottom: 0px;
+    }
+}
+
+#enemy {
+    height: 40px;
+    width: 30px;
+    position: absolute;
+    bottom: 0;
+    left: 700px;
+    animation: block 1.4s linear infinite;
+    background-image: url('Lucy.PNG');
+    background-size: cover;
+}
+#enemys {
+    height: 40px;
+    width: 30px;
+    position: absolute;
+    bottom: 0;
+    left: 750px;
+    background-image: url('David.PNG');
+    background-size: cover;
+}
+.jumpclass2 {
+    animation: jump 0.25s forwards;
+}
+@keyframes block {
+    0% {
+        left: 700px;
+    }
+
+    100% {
+        left: -30px;
+    }
+}
+
+#score {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    color: #fcec0c;
+    font-size: 20px;
+    font-weight: bold;
+    z-index: 10;
+}
+
+#reset {
+    display: inline-block;
+    padding: 8px 20px;
+    font-size: 18px;
+    font-weight: bold;
+    color: black;
+    background: #fcec0c;
+    position: relative;
+    cursor: pointer;
+    clip-path: polygon(
+        0 0, 
+        100% 0, 
+        100% calc(100% - 20px), 
+        calc(100% - 20px) 100%, 
+        0 100%
+    );
+}
+
+#reset:hover {
+    background: #04f4fc;
+    color: aliceblue;
+}
+
+#game-text1 {
+    color: black;
+    font-weight: bold;
+    font-size: 50px;
+    margin-left: 880px;
+}
+
+#game-text2 {
+    color: black;
+    font-weight: normal;
+    font-size: 25px;
+    margin-left: 880px;
+}
+
+#music-text {
+    float: left;
+    height: auto;
+    width: 40%;
+}
+
+#music-text1{
+    color: black;
+    font-weight: bold;
+    font-size: 50px;
+    margin-left: 40px;
+    margin-top: 0%;
+}
+
+#music-text2{
+    color: black;
+    font-weight: normal;
+    font-size: 25px;
+    margin-left: 40px;
+}
+
+#music{
+    height: 350px;
+    width: 800px;
+    border: none;
+    float: left;
+}
+
+#music img{
+    height: 350px;
+    width: auto;
+    float: left;
+}
+
+#music img:hover {
+    transform: scale(1.1);
+    opacity: 0.8;
+}
+
+#district {
+    height: 380px;
+    width: 680px;
+    border: 2px black solid;
+    margin-left: 40px;
+    float: left;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
+#image-container {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+#image-slider {
+    display: flex;
+    transition: transform 0.7s ease-in-out;
+    overflow: visible;
+}
+
+#image-slider img {
+    width: 100%; 
+    height: 100%; 
+    object-fit: cover;
+}
+
+#left-btn,
+#right-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: black;
+    color: #fcec0c;
+    border: none;
+    padding: 20px 10px;
+    cursor: pointer;
+    font-size: 18px;
+    z-index: 11;
+    display: block;
+}
+
+#left-btn {
+    left: 5px;
+}
+
+#right-btn {
+    right: 5px;
+}
+
+#left-btn:hover,
+#right-btn:hover {
+    background-color: #04f4fc;
+    color: aliceblue;
+}
+
+#art {
+    background-color: transparent;
+    position: relative;
+    margin-left: 5%;
+    cursor: pointer;
+    padding: 10px 40px;
+    font-weight: bold;
+    font-size: 16px;
+    border: 3px black solid;
+    box-sizing: border-box;
+}
+
+#art::before{
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    right: -2px;
+    width: 20px;
+    height: 20px;
+    background-color: #fcec0c;
+    border-left: 3px black solid;
+    border-bottom: none;
+    z-index: 11;
+    transform: skewX(-45deg);
+    transform-origin: bottom right;
+}
+
+#art:hover {
+    background-color: #04f4fc;
+    color: aliceblue;
+}
+
+#stand {
+    width: 700px;
+    height: 320px;
+    margin-left: 47%;
+}
+
+#bottom {
+    height: 465px;
+    width: 100%;
+    background-color: black;
+    color: aliceblue;
+}
+
+#bottom-logo {
+    height: auto;
+    width: 300px;
+    margin-left: 2%;
+    margin-top: 0%;
+    float: left;
+}
+
+#contact {
+    width: 100%;
+    margin-top: 0%;
+}
+
+#contact-text {
+    font-weight: bold;
+    font-size: 25px;
+    color: aliceblue;
+    margin-left: 4%;
+    float: left;
+}
+
+#transition-bottom {
+    width: 100%;
+    height: 220px;
+    background-image: radial-gradient(circle, black 2px, transparent 1px);
+    background-size: 100px 100px;
+}
+
+#bottom-hr1 {
+    background-color: #fcec0c; 
+    width: 100%; 
+    height: 1px; 
+    margin-top: 2%;
+    margin-bottom: 2%;
+}
+
+#bottom-hr2 {
+    background-color: #04f4fc;
+    width: 96%;
+    height: 1px;
+    text-align: center;
+    margin: 2%;
+}
+
+#contact img {
+    height: 85px;
+    width: auto;
+    margin-left: 4%;
+}
+
+#confirm {
+    font-size: 16px;
+    color: #04f4fc;
+    text-align: center;
+}
+
+#reg {
+    font-size: 16px;
+    margin-left: 48%;
+    margin-top: 2%;
+}
+
+#contact-button {
+    background-color: #04f4fc;
+    position: relative;
+    margin-top: 1.5%;
+    margin-right: 4%;
+    cursor: pointer;
+    padding: 10px 40px;
+    font-weight: bold;
+    font-size: 16px;
+    box-sizing: border-box;
+    float: right;
+}
+
+#contact-button::before{
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    right: -2px;
+    width: 20px;
+    height: 20px;
+    background-color: black;
+    z-index: 11;
+    transform: skewX(-45deg);
+    transform-origin: bottom right;
+}
+
+#contact-button:hover {
+    background-color: #04f4fc;
+    color: aliceblue;
+}
